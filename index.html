@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Love ❤️</title>
+    <style>
+        body { margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: black; font-family: 'Comic Sans MS', cursive, sans-serif; overflow: hidden; color: white; text-align: center; border: 15px solid transparent; border-image: url('ribbon5.jpg') 30 round; }
+        h1 { font-size: 3em; font-weight: 700; text-transform: uppercase; margin: 20px; text-shadow: 0 0 40px #ff4da6, 0 0 80px #ff1a75; }
+        h2 { font-size: 2.5em; font-weight: bold; color: #ff1493; margin-top: 120px; }
+        .btn { margin: 20px; padding: 16px 36px; font-size: 22px; font-weight: bold; color: black; background: #ffb6c1; border: none; border-radius: 40px; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 15px rgba(255,182,193,0.6); }
+        .btn:hover { background: #ffcce0; transform: scale(1.15); }
+        .balloon { position: absolute; bottom: -150px; width: 50px; height: 70px; border-radius: 50% 50% 45% 45%; animation: rise 10s linear infinite; }
+        .balloon::after { content: ""; position: absolute; width: 2px; height: 50px; background: #555; top: 70px; left: 24px; }
+        @keyframes rise { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; } }
+        .heart { position: absolute; bottom: -50px; font-size: 24px; animation: floatUp 6s linear infinite; color: #ff4da6; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100vh) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <h1>Hey Love 💕</h1>
+    <h1>Today is your special day ❤️</h1>
+    <br><br><br><br><br>
+    <h2>Are you ready for your surprise? 🎁</h2>
+    <div>
+        <a href="two.html"><button class="btn">Yes 💖</button></a>
+        <button class="btn" onclick="window.close()">No 😢</button>
+    </div>
+
+    <script>
+        function createBalloon() {
+            const colors = ["#ff4d6d", "#ffcc00", "#4d94ff", "#33cc33", "#ff66cc", "#ff9933"];
+            const balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 10000);
+        }
+        setInterval(createBalloon, 500);
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 30 + "px";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+
+    <audio id="bdayMusic" loop>
+        <source src="happy.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const music = document.getElementById('bdayMusic');
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            music.currentTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+            music.play().catch(() => {});
+        }
+        document.body.addEventListener('click', () => {
+            if (localStorage.getItem('musicPlaying') !== 'true') {
+                music.play().catch(() => {});
+                localStorage.setItem('musicPlaying', 'true');
+            }
+        }, { once: true });
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('musicTime', music.currentTime);
+            }
+        }, 500);
+    </script>
+</body>
+</html>

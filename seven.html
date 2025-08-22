@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 7 – Gift Reveal 🎁💖</title>
+    <style>
+        body { margin:0; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#000; color:#fff; font-family:'Comic Sans MS', cursive, sans-serif; text-align:center; overflow:hidden; }
+        h1 { font-size:3em; color:#ff66b2; text-shadow:0 0 30px #ff1a8c; margin-bottom:30px; }
+        .image-box { width:250px; height:250px; border:4px solid #ff66b2; border-radius:15px; animation: flicker 1s infinite alternate; overflow:hidden; }
+        @keyframes flicker { 0% { box-shadow: 0 0 10px #ff66b2, 0 0 20px #ffccff; } 50% { box-shadow: 0 0 20px #ff66b2, 0 0 30px #ffccff; } 100% { box-shadow: 0 0 15px #ff66b2, 0 0 25px #ffccff; } }
+        .balloon{ position:absolute; bottom:-140px; width:52px; height:70px; border-radius:50% 50% 45% 45%; animation:rise 10s linear infinite; }
+        .balloon::after{ content:""; position:absolute; top:70px; left:25px; width:2px; height:52px; background:#777; }
+        @keyframes rise{ 0%{ transform:translateY(0) rotate(0); opacity:1 } 100%{ transform:translateY(-110vh) rotate(20deg); opacity:0 } }
+        .heart{ position:absolute; bottom:-50px; font-size:26px; color:#ff4da6; animation:floatUp 6s linear infinite; }
+        @keyframes floatUp{ 0%{ transform:translateY(0) scale(1); opacity:1 } 100%{ transform:translateY(-100vh) scale(1.5); opacity:0 } }
+    </style>
+</head>
+<body>
+    <h1>Hahahaha<br>I'm your gift 🎁💖</h1>
+    <div class="image-box"> <img src="me.jpg" alt="Your Gift" style="width:100%; height:100%; object-fit:cover;"> </div>
+    <script>
+        function createBalloon(){ const b=document.createElement('div'); b.className='balloon'; const colors=['#ff4d6d','#ffcc00','#66ccff','#33cc33','#ff66cc','#ff9933','#7fffd4','#c084fc']; b.style.left=Math.random()*100+'vw'; b.style.background=colors[Math.floor(Math.random()*colors.length)]; b.style.animationDuration=(6+Math.random()*6)+'s'; document.body.appendChild(b); setTimeout(()=>b.remove(),12000); }
+        setInterval(createBalloon,650);
+        function createHeart(){ const h=document.createElement('div'); h.className='heart'; h.textContent='❤️'; h.style.left=Math.random()*100+'vw'; h.style.fontSize=(26+Math.random()*20)+'px'; h.style.animationDuration=(3+Math.random()*3)+'s'; document.body.appendChild(h); setTimeout(()=>h.remove(),6000); }
+        setInterval(createHeart,550);
+        setTimeout(() => { window.location.href = 'eight.html'; }, 20000);
+    </script>
+
+    <audio id="bdayMusic" loop>
+        <source src="happy.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const music = document.getElementById('bdayMusic');
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            music.currentTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+            music.play().catch(() => {});
+        }
+        document.body.addEventListener('click', () => {
+            if (localStorage.getItem('musicPlaying') !== 'true') {
+                music.play().catch(() => {});
+                localStorage.setItem('musicPlaying', 'true');
+            }
+        }, { once: true });
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('musicTime', music.currentTime);
+            }
+        }, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Blow the Candles 🎂</title>
+    <style>
+        :root{ --pink:#ff66b2; --hotpink:#ff1a8c; --yellow:#ffd166; --blue:#66ccff; --mint:#7fffd4; --lav:#c084fc; --cream:#ffe9d6; --choc:#6b3e2e; --bg:#000; }
+        *{box-sizing:border-box;}
+        body{ margin:0; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background: var(--bg); color:#fff; font-family:'Comic Sans MS', cursive, sans-serif; text-align:center; overflow:hidden; }
+        h1{ margin:0 0 18px; font-size:3em; color:var(--pink); text-shadow:0 0 30px var(--hotpink), 0 0 60px var(--pink); }
+        .stage{ position:relative; width:min(520px, 92vw); height:420px; display:flex; align-items:flex-end; justify-content:center; filter:drop-shadow(0 15px 35px rgba(255,102,178,.35)); }
+        .plate{ position:absolute; bottom:0; width:90%; height:22px; background:linear-gradient(#dfe3e6,#bfc5cc); border-radius:999px; box-shadow: inset 0 -6px 14px rgba(0,0,0,.35); }
+        .tier{ position:absolute; left:50%; transform:translateX(-50%); background:var(--cream); border-radius:18px; overflow:visible; box-shadow:inset 0 -10px 0 rgba(0,0,0,.05); }
+        .tier.bottom{ bottom:22px; width:85%; height:170px; background: radial-gradient(circle at 20% -20%, rgba(255,255,255,.2), transparent 50%), linear-gradient(180deg, #ffe3f2 0%, #ffd0ea 45%, #ffc5e6 100%); z-index:2; }
+        .tier.top{ bottom:160px; width:63%; height:120px; background: radial-gradient(circle at 80% -30%, rgba(255,255,255,.25), transparent 55%), linear-gradient(180deg, #c9f7ff 0%, #b4edff 45%, #a1e6ff 100%); z-index:3; }
+        .drips, .drips-top{ position:absolute; left:0; width:100%; pointer-events:none; }
+        .drips{ top:0; height:40px; background: radial-gradient(18px 18px at 8% 30px, #ffb6e6 60%, transparent 61%) repeat-x, radial-gradient(16px 16px at 28% 24px, #ffb6e6 60%, transparent 61%) repeat-x, radial-gradient(22px 22px at 55% 32px, #ffb6e6 60%, transparent 61%) repeat-x; background-size:110px 40px, 140px 40px, 150px 40px; }
+        .drips-top{ top:0; height:36px; background: radial-gradient(14px 14px at 12% 26px, #d2f3ff 60%, transparent 61%) repeat-x, radial-gradient(18px 18px at 52% 30px, #d2f3ff 60%, transparent 61%) repeat-x; background-size:130px 36px, 160px 36px; }
+        .sprinkles{ position:absolute; inset:14px 14px auto 14px; height:70%; background: radial-gradient(3px 3px at 10% 30%, var(--lav) 98%, transparent) repeat, radial-gradient(3px 3px at 35% 60%, var(--yellow) 98%, transparent) repeat, radial-gradient(3px 3px at 65% 35%, var(--mint) 98%, transparent) repeat, radial-gradient(3px 3px at 85% 55%, var(--blue) 98%, transparent) repeat; background-size:80px 80px; opacity:.95; }
+        .candles{ position:absolute; top:-48px; left:0; width:100%; display:flex; justify-content:space-evenly; align-items:flex-end; z-index:10; }
+        .candle{ position:relative; width:14px; height:48px; background: repeating-linear-gradient( 45deg, #fff, #fff 6px, rgba(255,102,178,.95) 6px, rgba(255,102,178,.95) 12px ); border-radius:6px; transform-origin:bottom center; animation-name:candleWiggle; animation-iteration-count: infinite; animation-timing-function: ease-in-out; box-shadow:inset 0 -6px 0 rgba(0,0,0,.08); }
+        .candle.alt{ background: repeating-linear-gradient( -45deg, #fff, #fff 6px, #66ccff 6px, #66ccff 12px ); }
+        @keyframes candleWiggle{ 0%,100%{ transform:rotate(-1deg); } 50%{ transform:rotate(1.4deg); } }
+        .candle::after{ content:""; position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:2px; height:12px; background:#222; border-radius:2px; }
+        .flame{ position:absolute; top:-28px; left:50%; transform:translateX(-50%); width:16px; height:24px; border-radius:50% 50% 50% 50%; background:radial-gradient(ellipse at 50% 60%, #fff 0%, #ffd54a 35%, #ff7a00 70%, transparent 72%); filter:drop-shadow(0 0 8px #ffcc44); animation-name:flicker; animation-iteration-count: infinite; animation-direction: alternate; pointer-events:none; }
+        @keyframes flicker{ 0%{ transform:translateX(-50%) scale(1); opacity:.95 } 100%{ transform:translateX(-50%) scale(1.12); opacity:.8 } }
+        .smoke{ position:absolute; top:-22px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background: radial-gradient(circle, rgba(255,255,255,.8), rgba(255,255,255,0)); opacity:0; pointer-events:none; }
+        .smoke.puff{ animation: puff 900ms ease-out forwards; }
+        @keyframes puff{ 0%{ transform:translate(-50%,0) scale(.8); opacity:.8 } 100%{ transform:translate(-50%,-40px) scale(2.2); opacity:0 } }
+        .btn{ margin-top:26px; padding:14px 34px; font-size:22px; font-weight:bold; color:#000; background:#ffb6c1; border:none; border-radius:40px; cursor:pointer; transition:.25s transform, .25s background; box-shadow:0 6px 16px rgba(255,182,193,.55); }
+        .btn:hover{ transform:scale(1.12); background:#ffcce0; }
+        .blown .flame{ display:none; }
+    </style>
+</head>
+<body>
+    <h1>Make a wish Baby</h1>
+    <h1>And blow the candles 🎂✨</h1>
+    <div class="stage" id="stage">
+        <div class="tier bottom"> <div class="drips"></div> <div class="sprinkles"></div> </div>
+        <div class="tier top"> <div class="drips-top"></div> <div class="sprinkles"></div> <div class="candles" id="candles"></div> </div>
+        <div class="plate"></div>
+    </div>
+    <button class="btn" id="blowBtn">Blow Candles 🎉</button>
+    <script>
+        const candlesWrap = document.getElementById('candles');
+        for (let i = 0; i < 14; i++) { const c = document.createElement('div'); c.className = 'candle' + (i % 2 ? ' alt' : ''); const flame = document.createElement('div'); flame.className = 'flame'; const smoke = document.createElement('div'); smoke.className = 'smoke'; c.appendChild(flame); c.appendChild(smoke); candlesWrap.appendChild(c); }
+        document.querySelectorAll('.candle').forEach(c => { const duration = 1.8 + Math.random() * 1.0; const delay = Math.random() * 0.5; c.style.animationDuration = duration + 's'; c.style.animationDelay = delay + 's'; });
+        document.querySelectorAll('.candle .flame').forEach(f => { const duration = 0.8 + Math.random() * 0.5; const delay = Math.random() * 0.5; f.style.animationDuration = duration + 's'; f.style.animationDelay = delay + 's'; });
+        document.getElementById('blowBtn').addEventListener('click', () => {
+            document.body.classList.add('blown');
+            document.querySelectorAll('.candle .smoke').forEach((s, idx) => { setTimeout(() => s.classList.add('puff'), 40 * idx); });
+            setTimeout(() => window.location.href = 'five.html', 1800);
+        });
+    </script>
+
+    <audio id="bdayMusic" loop>
+        <source src="happy.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const music = document.getElementById('bdayMusic');
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            music.currentTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+            music.play().catch(() => {});
+        }
+        document.body.addEventListener('click', () => {
+            if (localStorage.getItem('musicPlaying') !== 'true') {
+                music.play().catch(() => {});
+                localStorage.setItem('musicPlaying', 'true');
+            }
+        }, { once: true });
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('musicTime', music.currentTime);
+            }
+        }, 500);
+    </script>
+</body>
+</html>

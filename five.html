@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 5 – Cake Cutting 🎂💖</title>
+    <style>
+        body { margin:0; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:black; font-family:'Comic Sans MS', cursive, sans-serif; color:white; overflow:hidden; text-align:center; position:relative; }
+        body::before, body::after, body span::before, body span::after{ content:""; position:absolute; background:linear-gradient(45deg,#ff4da6,#ffccff); z-index:1000; }
+        body::before{ top:0; left:0; width:100%; height:12px; } body::after{ bottom:0; left:0; width:100%; height:12px; } body span::before{ left:0; top:0; width:12px; height:100%; } body span::after{ right:0; top:0; width:12px; height:100%; }
+        h1 { font-size:2.8em; margin:5px; color:#ff66b2; text-shadow:0 0 30px #ff1a8c; }
+        .cake-stage{ position:relative; width:min(400px,90vw); height:350px; display:flex; align-items:flex-end; justify-content:center; margin-top:10px; }
+        .plate{position:absolute; bottom:0; width:90%; height:20px; background:linear-gradient(#dfe3e6,#bfc5cc); border-radius:999px; z-index:1;}
+        .cake-tier{position:absolute; width:70%; border-radius:18px; box-shadow:0 0 10px rgba(0,0,0,.4);}
+        .cake-top{height:100px; bottom:150px; background:linear-gradient(180deg,#c9f7ff 0%,#b4edff 45%,#a1e6ff 100%); z-index:3;}
+        .cake-bottom{height:150px; bottom:20px; background:linear-gradient(180deg,#ffe0b2,#ffcc99); z-index:2;}
+        .knife{position:absolute; top:0; width:8px; height:100px; background:#ccc; left:50%; transform-origin:top center; transform:translateX(-50%) rotate(0deg); border-radius:2px; z-index:10; pointer-events:none;}
+        .slice{position:absolute; bottom:20px; width:0; height:150px; left:50%; transform:translateX(0); transition:all 1s ease; z-index:4; cursor:pointer; overflow:hidden;}
+        .slice .top, .slice .bottom{position:absolute; width:100%; left:0; border-radius:0 18px 18px 0;}
+        .slice .top{height:100px; bottom:0; background:linear-gradient(180deg,#c9f7ff 0%,#b4edff 45%,#a1e6ff 100%);}
+        .slice .bottom{height:150px; bottom:0; background:linear-gradient(180deg,#ffe0b2 0%,#ffcc99 45%,#ffc5e6 100%);}
+        .message{margin-top:20px; font-size:1.8em; color:#ffb6c1; opacity:0; transition:opacity 2s;}
+        .balloon{ position:absolute; bottom:-140px; width:52px; height:70px; border-radius:50% 50% 45% 45%; animation:rise 10s linear infinite; }
+        .balloon::after{ content:""; position:absolute; top:70px; left:25px; width:2px; height:52px; background:#777; }
+        @keyframes rise{ 0%{ transform:translateY(0) rotate(0); opacity:1 } 100%{ transform:translateY(-110vh) rotate(20deg); opacity:0 } }
+        .heart{ position:absolute; bottom:-50px; font-size:26px; color:#ff4da6; animation:floatUp 6s linear infinite; }
+        @keyframes floatUp{ 0%{ transform:translateY(0) scale(1); opacity:1 } 100%{ transform:translateY(-100vh) scale(1.5); opacity:0 } }
+    </style>
+</head>
+<body>
+    <span></span>
+    <h1>Time to cut the cake 🎂💖</h1>
+    <div class="cake-stage" id="cakeStage">
+        <div class="cake-tier cake-bottom"></div> <div class="cake-tier cake-top"></div> <div class="plate"></div> <div class="knife" id="knife"></div>
+    </div>
+    <div class="message" id="message">Happy Birthday, meri jaan! 💖</div>
+    <script>
+        const cakeStage = document.getElementById('cakeStage'); const knife = document.getElementById('knife'); const message = document.getElementById('message');
+        document.addEventListener('mousemove', e => { knife.style.left = e.clientX - cakeStage.getBoundingClientRect().left - 4 + 'px'; });
+        for (let i = 0; i < 8; i++) { const slice = document.createElement('div'); slice.className = 'slice'; slice.style.width = (cakeStage.clientWidth / 8) + 'px'; slice.style.left = (i * (cakeStage.clientWidth / 8)) + 'px'; const top = document.createElement('div'); top.className = 'top'; const bottom = document.createElement('div'); bottom.className = 'bottom'; slice.appendChild(top); slice.appendChild(bottom); cakeStage.appendChild(slice); slice.addEventListener('click', e => { if (slice.dataset.cut) return; slice.dataset.cut = true; const dx = (Math.random() * 2 - 1) * 50; const dy = 250 + Math.random() * 100; const rot = (Math.random() * 60 - 30); slice.style.transform = `translate(${dx}px,${dy}px) rotate(${rot}deg)`; slice.style.opacity = 0; message.style.opacity = 1; burstConfetti(e.clientX, e.clientY); }); }
+        function burstConfetti(x, y) { for (let i = 0; i < 40; i++) { const p = document.createElement('div'); p.style.position = 'fixed'; p.style.top = y + 'px'; p.style.left = x + 'px'; p.style.width = '6px'; p.style.height = '10px'; p.style.background = ['#ff4d6d', '#ffcc00', '#66ccff', '#33cc33', '#ff66cc', '#ff9933', '#7fffd4', '#c084fc'][Math.floor(Math.random() * 8)]; p.style.borderRadius = '2px'; document.body.appendChild(p); const dx2 = (Math.random() * 2 - 1) * 120; const dy2 = -Math.random() * 200; const dur = 500 + Math.random() * 500; p.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${dx2}px,${dy2}px)`, opacity: 0 }], { duration: dur, fill: 'forwards' }); setTimeout(() => p.remove(), dur + 50); } }
+        function createBalloon() { const b = document.createElement('div'); b.className = 'balloon'; const colors = ['#ff4d6d', '#ffcc00', '#66ccff', '#33cc33', '#ff66cc', '#ff9933', '#7fffd4', '#c084fc']; b.style.left = Math.random() * 100 + 'vw'; b.style.background = colors[Math.floor(Math.random() * colors.length)]; b.style.animationDuration = (6 + Math.random() * 6) + 's'; document.body.appendChild(b); setTimeout(() => b.remove(), 12000); }
+        setInterval(createBalloon, 650);
+        function createHeart() { const h = document.createElement('div'); h.className = 'heart'; h.textContent = '❤️'; h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = (26 + Math.random() * 20) + 'px'; h.style.animationDuration = (3 + Math.random() * 3) + 's'; document.body.appendChild(h); setTimeout(() => h.remove(), 6000); }
+        setInterval(createHeart, 550);
+        setTimeout(() => { window.location.href = 'six.html'; }, 20000);
+    </script>
+
+    <audio id="bdayMusic" loop>
+        <source src="happy.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const music = document.getElementById('bdayMusic');
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            music.currentTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+            music.play().catch(() => {});
+        }
+        document.body.addEventListener('click', () => {
+            if (localStorage.getItem('musicPlaying') !== 'true') {
+                music.play().catch(() => {});
+                localStorage.setItem('musicPlaying', 'true');
+            }
+        }, { once: true });
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('musicTime', music.currentTime);
+            }
+        }, 500);
+    </script>
+</body>
+</html>

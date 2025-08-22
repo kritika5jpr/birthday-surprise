@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday ❤️</title>
+    <style>
+        body { margin:0; height:100vh; background:black; color:white; font-family:'Comic Sans MS', cursive, sans-serif; overflow:hidden; position:relative; }
+        h1 { font-size:3em; color:#ff0000; margin-top:20px; text-align:center; z-index:2; position:relative; animation:flickerText 1s infinite alternate, floatText 3s ease-in-out infinite; }
+        .scroll-container { position:relative; z-index:2; max-width:800px; margin:0 auto; height:calc(80vh - 80px); overflow:hidden; display:flex; align-items:flex-end; }
+        .scroll-content { font-size:1.3em; line-height:1.6; text-align:center; animation:scrollUp 120s linear infinite; }
+        @keyframes flickerText { 0% { text-shadow: 0 0 10px #ff0000; } 50% { text-shadow: 0 0 20px #ff4d6d; } 100% { text-shadow: 0 0 15px #ff0000; } }
+        @keyframes floatText { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+        @keyframes scrollUp { 0% { transform: translateY(100%); } 100% { transform: translateY(-100%); } }
+        .balloon, .background-balloon { position:absolute; bottom:0; border-radius:50% 50% 45% 45%; z-index:0; opacity:0.6; transform: translateY(0); animation:rise linear infinite, sway ease-in-out infinite; }
+        .balloon::after, .background-balloon::after { content:""; position:absolute; top:70px; left:50%; width:2px; height:50px; background:#777; transform:translateX(-50%); }
+        .heart, .background-heart { position:absolute; font-size:25px; color:#ff4da6; opacity:0.7; z-index:0; transform: translateY(0) scale(1); animation:floatUp linear infinite, pulse ease-in-out infinite; }
+        @keyframes rise{ 0% { transform: translateY(0); opacity:0.6; } 100% { transform: translateY(-110vh); opacity:0; } }
+        @keyframes sway{ 0% { transform: translateX(0); } 50% { transform: translateX(15px); } 100% { transform: translateX(0); } }
+        @keyframes floatUp{ 0% { transform: translateY(0) scale(1); opacity:0.6; } 100% { transform: translateY(-100vh) scale(1.5); opacity:0; } }
+        @keyframes pulse{ 0% { transform: scale(1); opacity:0.6; } 50% { transform: scale(1.2); opacity:1; } 100% { transform: scale(1); opacity:0.6; } }
+        .nav-container { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 100; }
+        .btn { margin: 10px; padding: 12px 28px; font-size: 18px; font-weight: bold; color: black; background: #ffb6c1; border: none; border-radius: 40px; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 15px rgba(255,182,193,0.6); }
+        .btn:hover { background: #ffcce0; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday, my love! ❤️</h1>
+    <div class="scroll-container">
+        <div class="scroll-content">
+            Happy Birthday, my love! Aaj itna special day hai jisdin tu mujhe mila ❤️❤️<br>
+            Tu nhi hota toh kya hota mera baby. Tune har way mei complete krta mujhe❤️❤️<br>
+            Bhoth blessed feel krti mei tu hai meri life mei toh❤️❤️❤️<br>
+            Teri ek smile buri buri cheez acha krdeti mera. I love you baby❤️❤️<br><br>
+            Tre jitna pure soul nhi dekha mne khi bhi. Tu vo ldka hai jo har ldki chaeigi ki mujhe mile❤️<br>
+            Itna kind, caring and endlessly thoughtful. Na tereme koi ego na koi galat cheez❤️<br>
+            Uncle aunty or didi ki mei bhoth garteful rhungi ki unhone teri itni achi parvarish ki❤️<br>
+            Tu meri life mei hai ye bhoth bada gift hai bhgwaan ka mujhe❤️❤️❤️<br><br>
+            Tu jab mere pass hota hai duniya ki saari preshani dhur ho jaati hai meri,<br>
+            Main chahti hoon ki har pal tere saath ho, har din tujhe dekhun❤️❤️<br>
+            Tu meri jindagi ka vo hissa hai jo mei chahungi ki hmesha mere sath rahe, Tere bina mei incomplete hu❤️<br>
+            Tu meri himmat hai ,meri khushi hai, meri jarurat hai paado❤️❤️.<br><br>
+            Har din mei tere sath bitana chahti hu, jab bhi tu nhi dikhta mujhe aaspas toh pagal hojati hu mei<br>
+            jab bhi tre sath hoti toh lgta duniya mei koi or nhi hai apne siva ❤️❤️.Thankyou for giving me so much love❤️<br>
+            You make my life sweeter just by being in it❤️❤️<br>
+            Tu meri duniya, meri khushi, mera sab kuch hai paado❤️❤️❤️❤️<br><br>
+            May this year bring so much success in your life so that we can live together.❤️❤️<br>
+            And I love you more than words can ever express❤️❤️❤️❤️<br>
+            HAPPY 25TH BIRTHDAY BABY❤️❤️❤️❤️
+        </div>
+    </div>
+    <div class="nav-container">
+        <a href="one.html"><button class="btn" id="startOver">Start Over 💖</button></a>
+    </div>
+    <script>
+        document.getElementById('startOver').addEventListener('click', () => {
+            localStorage.removeItem('musicPlaying');
+            localStorage.removeItem('musicTime');
+        });
+        const balloonColors = ['#ff4d6d', '#ffcc00', '#66ccff', '#33cc33', '#ff66cc', '#ff9933', '#7fffd4', '#c084fc'];
+        for (let i = 0; i < 25; i++) { const b = document.createElement('div'); b.className = 'background-balloon'; const size = 30 + Math.random() * 50; b.style.width = size + 'px'; b.style.height = (size * 1.3) + 'px'; b.style.left = Math.random() * 100 + 'vw'; b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)]; b.style.animationDuration = (10 + Math.random() * 10) + 's, ' + (3 + Math.random() * 3) + 's'; document.body.appendChild(b); }
+        for (let i = 0; i < 25; i++) { const h = document.createElement('div'); h.className = 'background-heart'; h.textContent = '❤️'; h.style.left = Math.random() * 100 + 'vw'; h.style.bottom = Math.random() * 50 + 'vh'; h.style.fontSize = (20 + Math.random() * 30) + 'px'; h.style.animationDuration = (3 + Math.random() * 3) + 's, 1.5s'; document.body.appendChild(h); }
+        function createBalloon() { const b = document.createElement('div'); b.className = 'balloon'; const size = 30 + Math.random() * 50; b.style.width = size + 'px'; b.style.height = (size * 1.3) + 'px'; b.style.left = Math.random() * 100 + 'vw'; b.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)]; const speed = 6 + Math.random() * 6; b.style.animationDuration = speed + 's, 3s'; document.body.appendChild(b); setTimeout(() => b.remove(), speed * 1000); }
+        setInterval(createBalloon, 300);
+        function createHeart() { const h = document.createElement('div'); h.className = 'heart'; h.textContent = '❤️'; h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = (20 + Math.random() * 30) + 'px'; const speed = 3 + Math.random() * 3; h.style.animationDuration = speed + 's, 1.5s'; document.body.appendChild(h); setTimeout(() => h.remove(), speed * 1000); }
+        setInterval(createHeart, 400);
+    </script>
+
+    <audio id="bdayMusic" loop>
+        <source src="happy.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const music = document.getElementById('bdayMusic');
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            music.currentTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+            music.play().catch(() => {});
+        }
+        document.body.addEventListener('click', () => {
+            if (localStorage.getItem('musicPlaying') !== 'true') {
+                music.play().catch(() => {});
+                localStorage.setItem('musicPlaying', 'true');
+            }
+        }, { once: true });
+        setInterval(() => {
+            if (!music.paused) {
+                localStorage.setItem('musicTime', music.currentTime);
+            }
+        }, 500);
+    </script>
+</body>
+</html>
